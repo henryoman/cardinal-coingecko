@@ -1,14 +1,34 @@
-# Cardinal · CoinGecko on Solana
+# Cardinal Gacha
 
-[Live dashboard](https://www.cardinal.onelab.im/gacha) · [Rust client](src/lib.rs) · [MIT license](LICENSE)
+[Open the dashboard](https://www.cardinal.onelab.im/gacha) · [Watch the 40-second demo on X](https://x.com/cardinalonelab/status/2132985974607278262) · [Rust client](src/lib.rs) · [MIT license](LICENSE)
 
-Cardinal helps collectors compare card pack prices and platform volume in USD or SOL.
+Cardinal Gacha helps collectors check pack odds, compare prices in USD or SOL, and see which Solana platforms are gaining volume.
 
-For [Long Tail](https://superteam.fun/earn/hackathon/long-tail), we added the **Gacha · Solana** dashboard to Cardinal on December 14, 2026. On December 15, we published its CoinGecko client here with a standalone demo.
+We added Gacha to Cardinal on December 14, 2026 for [Long Tail · Analytics, Data & Media](https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data/). This repo contains the CoinGecko client and a standalone Rust demo.
 
-## Run the demo
+## How CoinGecko API is used
 
-Install [stable Rust](https://rustup.rs/). The demo uses [sample data](sample.json) and needs no API key.
+In **Machines**, open a pack to see stock and odds by tier from [Collector Crypt](https://collectorcrypt.com/). Switch from USD to SOL to price it using the latest SOL/USD quote. In the video, the $25 pack cost **0.4492 SOL** at $55.66 per SOL.
+
+[Data by CoinGecko API](https://www.coingecko.com/en/api)
+
+![The Omni pack in SOL with odds and stock by tier](screenshots/machines.png)
+
+The same [markets request](https://docs.coingecko.com/reference/coins-markets) powers **Tokens**, where collectors can compare SOL, JUP and CARDS.
+
+![SOL, JUP and CARDS prices, trading volume, market cap and daily change](screenshots/tokens.png)
+
+## How Solana is used
+
+Cardinal tracks onchain pack volume on Solana using [DefiLlama](https://defillama.com/) data. The dashboard recorded **$113M** in Solana pack volume out of **$127M** across all tracked chains from November 15 through December 14, 2026.
+
+Open **Blockchain** to compare platforms. In the same snapshot, Collector Crypt led in weekly volume while Beezie grew 41.64% week over week.
+
+![Solana pack volume by platform and weekly change](screenshots/blockchain.png)
+
+## Run the Rust client
+
+Install [stable Rust](https://rustup.rs/). The default run uses [synthetic sample data](sample.json) and needs no API key.
 
 ```sh
 git clone https://github.com/henryoman/cardinal-coingecko.git
@@ -17,18 +37,4 @@ cargo run --locked
 cargo test --locked
 ```
 
-For live quotes, set `COINGECKO_PRO_API_KEY` in your shell and run `cargo run --locked -- --live`. Keep the key out of Git and leave [`.env.example`](.env.example) blank.
-
-## How CoinGecko API is used
-
-One [markets request](https://docs.coingecko.com/reference/coins-markets) fetches SOL, JUP and CARDS. Open **Tokens** to compare prices, trading volume, market caps and 24-hour changes.
-
-![SOL, JUP and CARDS in the Tokens view](screenshots/tokens.png)
-
-## How Solana is used
-
-Open **Blockchain** and switch from **USD** to **SOL** to compare pack volume across Solana platforms. The amounts are estimates using the displayed SOL/USD rate. **Machines** uses the same rate for pack prices.
-
-![Solana platform volumes with the SOL exchange rate and quote time](screenshots/blockchain.png)
-
-[Data by CoinGecko API](https://www.coingecko.com/en/api) · [DefiLlama](https://defillama.com/) · [Collector Crypt](https://collectorcrypt.com/)
+For live quotes, set `COINGECKO_PRO_API_KEY` in your shell and run `cargo run --locked -- --live`. Keep the key out of Git and leave the value in [`.env.example`](.env.example) empty.
