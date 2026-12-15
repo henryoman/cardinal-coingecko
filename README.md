@@ -47,3 +47,7 @@ unset COINGECKO_PRO_API_KEY
 ```
 
 Each live command starts a new client and uses the API key's request budget. In a server, share one `CoinGecko` instance across callers. It reserves one request per hour before sending, even if the request fails or the caller disconnects. Cardinal separately caches the full dashboard for an hour. That shared dashboard cache is outside this repository.
+
+## License
+
+The code in this repository is available under the [MIT License](LICENSE). Third-party data and marks remain with their respective owners.

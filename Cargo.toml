@@ -3,6 +3,7 @@ name = "cardinal-coingecko"
 version = "0.1.0"
 edition = "2024"
 publish = false
+license = "MIT"
 description = "CoinGecko market quotes for Cardinal's Solana Gacha dashboard"
 
 [dependencies]
